@@ -1,37 +1,70 @@
 # waybar-config
 
-My waybar config. v2 is the current one, v1 (the old bottom bar) is still in the v1 folder if you want it.
+A [Waybar](https://github.com/Alexays/Waybar) configuration for Hyprland, Sway, niri, river and dwl. The current layout is v2. The original single bar is kept as v1.
 
 ![v2](shots/v2.jpg)
 
 ## v2
 
-Two small bars instead of one big one, plain dark grey. Mem, time and cpu sit in a strip at the top middle, workspaces go down the left side. Both float over windows so they dont take up any space.
+Two compact floating bars in plain dark grey that take up no screen space:
 
-![strip](shots/v2-strip.png)
+- **Status strip** (top centre): memory, time and CPU.
+- **Workspaces** (left edge): a vertical list of workspaces.
 
-![workspaces](shots/v2-tags.png)
+![Status strip](shots/v2-strip.png)
 
-It works on hyprland, sway, niri, river, dwl and anything else that supports ext-workspace. The install script works out which one you are on. dwl needs the ipc patch for the workspaces to show.
+![Workspaces](shots/v2-tags.png)
+
+### Compatibility
+
+| Compositor | Workspaces module |
+| --- | --- |
+| Hyprland | `workspaces/hyprland.jsonc` |
+| Sway | `workspaces/sway.jsonc` |
+| niri | `workspaces/niri.jsonc` |
+| river | `workspaces/river.jsonc` |
+| dwl | `workspaces/dwl.jsonc` (requires the IPC patch) |
+| Others | `workspaces/other.jsonc` (any compositor with `ext-workspace`) |
 
 ## v1
 
-The first one. One bar at the bottom with workspaces, the day and time and user@host, all brown.
+The original layout: a single bottom bar in brown with workspaces, date and time, and `user@host`.
 
-![v1](shots/v1-bar.png)
+![v1 bar](shots/v1-bar.png)
 
-![v1 full](shots/v1.jpg)
+![v1 desktop](shots/v1.jpg)
 
-## install
+## Requirements
 
-```
+- A recent Waybar release
+- [Go Mono Nerd Font](https://www.nerdfonts.com/font-downloads) (falls back to the system monospace font)
+
+## Installation
+
+```sh
 git clone https://github.com/owainxyz/waybar-config
 cd waybar-config
 ./install.sh
 ```
 
-That installs v2. For the old one run ./install.sh v1. If it guesses your compositor wrong you can tell it, like ./install.sh sway.
+The installer detects your compositor and installs v2. Your existing config is moved to `~/.config/waybar.bak.<timestamp>` first.
 
-Your old config gets moved to ~/.config/waybar.bak.(time) first so nothing is lost.
+| Command | Result |
+| --- | --- |
+| `./install.sh` | Install v2 for the detected compositor |
+| `./install.sh v1` | Install the original v1 layout |
+| `./install.sh sway` | Install v2 for a specific compositor |
 
-Needs a recent waybar and Go Mono (GoMono Nerd Font) for the font, otherwise it falls back to whatever monospace you have.
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `config.jsonc`, `style.css` | v2 configuration |
+| `workspaces/` | Per-compositor workspace modules |
+| `scripts/` | Helper scripts used by modules |
+| `v1/` | Original layout |
+| `shots/` | Screenshots |
+
+## License
+
+[MIT](LICENSE)
